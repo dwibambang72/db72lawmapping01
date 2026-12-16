@@ -12,7 +12,7 @@ jobs:
       - name: Checkout source repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # Mengambil seluruh histori commit agar push/mirror tidak gagal
+          fetch-depth: 0
 
       - name: Push to target repository
         env:
@@ -23,4 +23,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git remote add target "https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_REPO}"
+          git ls-remote target >/dev/null
           git push target HEAD:refs/heads/main --force
+          
