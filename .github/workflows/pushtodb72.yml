@@ -17,7 +17,7 @@ jobs:
       - name: Push to target repository
         env:
           TARGET_TOKEN: ${{ secrets.db72allrepo }}
-          TARGET_REPO: https://github.com/dwibambang72/db72lawmapping01
+          TARGET_REPO: dwibambang72/db72lawmapping01
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
