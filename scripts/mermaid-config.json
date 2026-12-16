@@ -1,0 +1,16 @@
+{
+  "theme": "default",
+  "securityLevel": "strict",
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "basis",
+    "nodeSpacing": 45,
+    "rankSpacing": 55,
+    "padding": 12
+  },
+  "sequence": {
+    "actorMargin": 60,
+    "messageMargin": 35
+  }
+}

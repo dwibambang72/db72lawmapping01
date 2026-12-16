@@ -1,0 +1,83 @@
+name: Build & Deploy Diagram Mermaid
+
+# Berjalan setiap ada push ke main yang menyentuh sumber diagram / script build.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+# Izin minimal untuk deploy GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Satu deployment dalam satu waktu; build yang lebih baru membatalkan yang lama
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Build semua target output (npm run build)
+        run: npm run build
+
+      # --- Opsional: deploy ke Vercel (hanya jika secret tersedia) ---
+      # Aktifkan dengan membuat secret VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+      # di Settings > Secrets and variables > Actions repository ini.
+      - name: Deploy ke Vercel (opsional, via secret)
+        if: ${{ vars.VERCEL_ENABLED == 'true' }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npm install --global vercel@latest
+          cd output/vercel
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # --- A: aset Google Sites sebagai artifact (mudah diunduh) ---
+      - name: Upload aset Google Sites sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-sites-assets
+          path: output/google-sites
+
+      # --- C: GitHub Pages ---
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artefak GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/github-pages
+
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

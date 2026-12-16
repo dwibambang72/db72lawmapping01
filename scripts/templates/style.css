@@ -1,0 +1,219 @@
+:root {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --border: #d7dee8;
+  --text: #17233b;
+  --muted: #5b6b82;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --sidebar-bg: #0f1e38;
+  --sidebar-text: #dbe6f7;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(15, 30, 56, .08);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+a { color: var(--accent); }
+.layout { display: flex; min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 300px;
+  flex: 0 0 300px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar .brand { font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: .2px; }
+.sidebar .brand-small { font-size: .82rem; color: #9fb3cf; margin: 4px 0 18px; }
+.sidebar input[type="search"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #35507a;
+  background: #16294b;
+  color: #fff;
+  outline: none;
+  margin-bottom: 16px;
+}
+.sidebar input[type="search"]::placeholder { color: #8fa6c6; }
+.nav-group { margin-bottom: 16px; }
+.nav-doc {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav-doc:hover { background: #1b3258; color: #fff; }
+.nav-doc.active { background: var(--accent); color: #fff; }
+.nav-diagram {
+  display: block;
+  padding: 6px 10px 6px 24px;
+  color: #a9bde0;
+  text-decoration: none;
+  font-size: .9rem;
+  border-radius: 6px;
+}
+.nav-diagram:hover { color: #fff; background: #1b3258; }
+.sidebar .foot { margin-top: 24px; font-size: .78rem; color: #7e97ba; }
+
+/* ---------- Konten ---------- */
+.main { flex: 1; min-width: 0; padding: 34px clamp(18px, 4vw, 52px) 70px; }
+.doc-title { font-size: clamp(1.5rem, 3vw, 2.15rem); margin: 0 0 6px; }
+.doc-meta { color: var(--muted); margin: 0 0 26px; font-size: .92rem; }
+.doc-text {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 22px;
+  margin: 0 0 22px;
+  box-shadow: var(--shadow);
+}
+.doc-text h1 { font-size: 1.45rem; }
+.doc-text h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.doc-text h3 { font-size: 1.05rem; }
+.doc-text img { max-width: 100%; }
+.doc-text table { border-collapse: collapse; }
+.doc-text th, .doc-text td { border: 1px solid var(--border); padding: 6px 10px; }
+
+/* ---------- Kartu diagram ---------- */
+.diagram-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0 0 26px;
+  overflow: hidden;
+}
+.diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.diagram-title { font-weight: 700; margin: 0; }
+.diagram-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+.stage {
+  background: #fff;
+  overflow: hidden;
+  cursor: grab;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  touch-action: none;
+  user-select: none;
+}
+.stage.panning { cursor: grabbing; }
+.stage svg { max-width: 100%; height: auto; }
+
+/* Transform diterapkan JS ke wrapper ini */
+.pan-zoom { transform-origin: center center; will-change: transform; }
+.pan-zoom > svg, .pan-zoom > img { display: block; }
+
+.diagram-source { border-top: 1px solid var(--border); }
+.diagram-source summary { padding: 10px 16px; cursor: pointer; font-weight: 600; color: var(--muted); }
+.diagram-source pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f1e38;
+  color: #dbeafe;
+  overflow-x: auto;
+  font-size: .85rem;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f1e38;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 50;
+  font-weight: 600;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.menu-toggle { display: none; }
+
+/* ---------- Beranda / kartu dokumen ---------- */
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.doc-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  display: block;
+}
+.doc-card:hover { border-color: var(--accent); }
+.doc-card h3 { margin: 0 0 8px; }
+.doc-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.badge {
+  display: inline-block;
+  background: #e8eefc;
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: inline-block;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 60;
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 55;
+    left: 0;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { padding-top: 64px; }
+}

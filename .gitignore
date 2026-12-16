@@ -1,0 +1,15 @@
+# Dependensi (diinstall ulang oleh CI dengan `npm ci`)
+node_modules/
+
+# Output build: dihasilkan oleh `npm run build` / GitHub Actions, tidak di-commit.
+# GitHub Pages & Vercel membaca hasil build dari CI, bukan dari repository.
+output/
+
+# Config Puppeteer hasil generate saat build (berisi path browser lokal)
+scripts/.puppeteer-config.generated.json
+
+# Artefak deploy lokal
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

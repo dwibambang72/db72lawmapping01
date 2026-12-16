@@ -1,0 +1,21 @@
+{
+  "name": "lawmapping01",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Render diagram Mermaid dari src/ menjadi Google Sites assets, situs statis Vercel, dan GitHub Pages.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/build.js",
+    "preview:vercel": "npx --yes serve output/vercel",
+    "preview:pages": "npx --yes serve output/github-pages"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.0",
+    "marked": "^12.0.2",
+    "puppeteer": "^25.0.0"
+  }
+}
