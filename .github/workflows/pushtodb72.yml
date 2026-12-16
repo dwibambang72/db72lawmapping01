@@ -3,7 +3,7 @@ name: Push Changes to Target Repository
 on:
   push:
     branches:
-      - main # Ubah sesuai branch yang ingin dipantau
+      - main
   workflow_dispatch:
 
 jobs:
@@ -17,18 +17,9 @@ jobs:
           persist-credentials: false
 
       - name: Push to target repository
-        env:
-          TARGET_TOKEN: ${{ secrets.DB72ALLREPO }}
-          TARGET_REPO: dwibambang72/db72lawmapping01
-        run: |
-          export GIT_TRACE=1
-          export GIT_TRANSFER_TRACE=1
-          export GIT_CURL_VERBOSE=1
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git remote add target "https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_REPO}"
-          git ls-remote target >/dev/null
-          git push target HEAD:refs/heads/main --force
-          
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.DB72ALLREPO }}
+          repository: dwibambang72/db72lawmapping01
+          branch: main
+          force: true
