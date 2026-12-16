@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main # Ubah sesuai branch yang ingin dipantau
+  workflow_dispatch:
 
 jobs:
   push-to-other-repo:
