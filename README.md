@@ -1,4 +1,4 @@
-# lawmapping — Render Otomatis Diagram Mermaid
+# lawmapping — Render Otomatis Diagram Mermaid.
 
 Sistem Node.js + GitHub Actions yang me-render seluruh diagram Mermaid di
 folder `src/` menjadi tiga target di folder `output/`:
