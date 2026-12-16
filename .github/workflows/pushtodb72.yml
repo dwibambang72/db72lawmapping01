@@ -20,6 +20,10 @@ jobs:
           TARGET_TOKEN: ${{ secrets.DB72ALLREPO }}
           TARGET_REPO: dwibambang72/db72lawmapping01
         run: |
+          export GIT_TRACE=1
+          export GIT_TRANSFER_TRACE=1
+          export GIT_CURL_VERBOSE=1
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
