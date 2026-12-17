@@ -8,7 +8,7 @@ Dasar hukum yang dimodelkan: **Undang-Undang Nomor 40 Tahun 2014 tentang
 Perasuransian** — antara lain mengenai perizinan perusahaan asuransi dan
 mekanisme penyelesaian klaim.
 
-## 1. Alur Mendapatkan Izin Usaha Perusahaan Asuransi
+## 1. Alur Mendapatkan jinIzin Usaha Perusahaan Asuransi
 
 Permohonan izin usaha diajukan kepada Otoritas Jasa Keuangan (OJK) dan wajib
 memenuhi persyaratan bentuk badan hukum, modal disetor, kepemilikan, serta
