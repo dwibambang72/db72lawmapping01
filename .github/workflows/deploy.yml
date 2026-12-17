@@ -9,6 +9,7 @@ on:
       - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'vercel.json'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -46,11 +47,10 @@ jobs:
       - name: Build semua target output (npm run build)
         run: npm run build
 
-      # --- Opsional: deploy ke Vercel (hanya jika secret tersedia) ---
-      # Aktifkan dengan membuat secret VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
-      # di Settings > Secrets and variables > Actions repository ini.
-      - name: Deploy ke Vercel (opsional, via secret)
-        if: ${{ vars.VERCEL_ENABLED == 'true' }}
+      # --- Deploy ke Vercel (production) setiap push ke main / workflow_dispatch ---
+      # Wajib siapkan 3 secret di Settings > Secrets and variables > Actions:
+      #   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+      - name: Deploy ke Vercel (production)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

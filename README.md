@@ -37,10 +37,11 @@ npm run preview:pages    # http://localhost:3000 -> output/github-pages
 
 - **GitHub Pages:** aktif otomatis setelah workflow `Build & Deploy Diagram
   Mermaid` sukses. Pastikan di Settings → Pages dipilih *GitHub Actions*.
-- **Vercel:** buat project dari repo ini (root `vercel.json` sudah mengatur
-  build command `npm run build` dan output `output/vercel`), atau aktifkan
-  langkah deploy Vercel di workflow dengan secret `VERCEL_TOKEN`,
-  `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` dan variable `VERCEL_ENABLED=true`.
+- **Vercel:** deploy production berjalan otomatis di workflow yang sama
+  setiap push ke `main` (dan `workflow_dispatch`). Buat project Vercel dari
+  repo ini, lalu tambahkan secret `VERCEL_TOKEN`, `VERCEL_ORG_ID`, dan
+  `VERCEL_PROJECT_ID` di Settings → Secrets and variables → Actions. Tidak
+  perlu variable `VERCEL_ENABLED` lagi.
 - **Google Sites:** unduh artifact `google-sites-assets` dari tab Actions,
   lalu unggah PNG/SVG lewat *Insert > Images*, atau publish folder tersebut
   ke web dan tempel snippet `<iframe>` dari `output/google-sites/index.html`.
