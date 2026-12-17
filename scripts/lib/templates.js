@@ -1,6 +1,23 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const { escapeHtml } = require('./markdown');
+
+/**
+ * Versi aset CSS/JS berdasarkan isi file template, dipakai sebagai query
+ * string agar browser tidak memakai cache lama setelah workflow di-update.
+ */
+const ASSET_VERSION = (() => {
+  const dir = path.join(__dirname, '..', 'templates');
+  return crypto
+    .createHash('sha1')
+    .update(fs.readFileSync(path.join(dir, 'style.css')))
+    .update(fs.readFileSync(path.join(dir, 'viewer.js')))
+    .digest('hex')
+    .slice(0, 10);
+})();
 
 /**
  * Sidebar navigasi (dipakai Vercel & GitHub Pages).
@@ -52,7 +69,7 @@ function pageShell({ docs, activeSlug, basePath, title, bodyHtml }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} — LawMapping</title>
-<link rel="stylesheet" href="${basePath}assets/style.css">
+<link rel="stylesheet" href="${basePath}assets/style.css?v=${ASSET_VERSION}">
 </head>
 <body>
 <button class="btn menu-toggle" type="button" aria-label="Buka navigasi">&#9776; Menu</button>
@@ -62,7 +79,7 @@ function pageShell({ docs, activeSlug, basePath, title, bodyHtml }) {
 ${bodyHtml}
   </main>
 </div>
-<script src="${basePath}assets/viewer.js"></script>
+<script src="${basePath}assets/viewer.js?v=${ASSET_VERSION}"></script>
 </body>
 </html>
 `;
@@ -88,7 +105,7 @@ function homePage(docs) {
     title: 'Beranda',
     bodyHtml: `
     <h1 class="doc-title">Portal Diagram Hukum</h1>
-    <p class="doc-meta">Pilih dokumen di samping atau klik kartu di bawah. Setiap diagram mendukung zoom/pan, unduh PNG/SVG, dan salin kode Mermaid.</p>
+    <p class="doc-meta">Pilih dokumen di samping atau klik kartu di bawah. Setiap diagram mendukung zoom/pan.</p>
     <div class="doc-grid">${cards}
     </div>`,
   });

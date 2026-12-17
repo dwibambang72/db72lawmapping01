@@ -6,7 +6,7 @@ folder `src/` menjadi tiga target di folder `output/`:
 | Target | Isi |
 |---|---|
 | `output/google-sites/` | PNG resolusi tinggi (skala 3x, latar putih), SVG, halaman embed per-diagram, `index.html` + `README.md` berisi panduan upload dan snippet `<iframe>` |
-| `output/vercel/` | Situs statis mandiri (sidebar otomatis, zoom/pan, unduh PNG/SVG, salin kode Mermaid) siap deploy ke Vercel |
+| `output/vercel/` | Situs statis mandiri (sidebar otomatis, zoom/pan) siap deploy ke Vercel |
 | `output/github-pages/` | Portal dokumentasi siap publish ke GitHub Pages (dengan `.nojekyll`) |
 
 ## Cara pakai

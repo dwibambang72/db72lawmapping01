@@ -1,57 +1,38 @@
 (function () {
   'use strict';
 
-  /* ---------- Toast ---------- */
-  var toastEl = null;
-  function toast(message) {
-    if (!toastEl) {
-      toastEl = document.createElement('div');
-      toastEl.className = 'toast';
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = message;
-    toastEl.classList.add('show');
-    clearTimeout(toastEl._t);
-    toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
-  }
-
-  /* ---------- Salin kode Mermaid ---------- */
-  document.querySelectorAll('[data-copy-source]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var card = btn.closest('.diagram-card');
-      var pre = card && card.querySelector('.diagram-source pre');
-      if (!pre) return;
-      var code = pre.innerText;
-      function done() { toast('Kode Mermaid disalin.'); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(done, function () { fallback(); });
-      } else {
-        fallback();
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = code;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); }
-        catch (e) { toast('Gagal menyalin — salin manual dari blok kode.'); }
-        document.body.removeChild(ta);
-      }
-    });
-  });
-
   /* ---------- Zoom & Pan per diagram ---------- */
   document.querySelectorAll('.stage').forEach(function (stage) {
     var target = stage.querySelector('.pan-zoom');
     if (!target) return;
+    var media = target.querySelector('svg, img');
     var scale = 1, x = 0, y = 0;
     var pointers = new Map();
     var lastDist = 0;
+    var PADDING = 18;
+    var vb = media && media.viewBox && media.viewBox.baseVal;
+    var naturalW = (vb && vb.width) || (media && media.getBoundingClientRect().width) || 1000;
+    var naturalH = (vb && vb.height) || (media && media.getBoundingClientRect().height) || 600;
+    var baseW = naturalW;
+    var baseH = naturalH;
 
     function apply() {
-      target.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+      if (media) {
+        // Resize SVG sebenarnya agar browser menggambar ulang vektor di skala baru.
+        media.style.width = (baseW * scale) + 'px';
+        media.style.height = (baseH * scale) + 'px';
+        media.style.maxWidth = 'none';
+      }
+      // Hanya geser (translate), tanpa scale CSS, supaya tidak pecah.
+      target.style.transform =
+        'translate(-50%, -50%) translate(' + x + 'px,' + y + 'px)';
+    }
+    function layout() {
+      var availW = Math.max(120, stage.clientWidth - PADDING * 2);
+      baseW = Math.min(naturalW, availW);
+      baseH = baseW * (naturalH / naturalW);
+      stage.style.height = Math.max(220, Math.ceil(baseH + PADDING * 2)) + 'px';
+      apply();
     }
     function clampScale() {
       scale = Math.min(6, Math.max(0.3, scale));
@@ -114,6 +95,13 @@
         });
       });
     }
+
+    layout();
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(layout, 100);
+    });
   });
 
   /* ---------- Pencarian sidebar ---------- */

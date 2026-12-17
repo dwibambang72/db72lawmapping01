@@ -38,8 +38,8 @@ function copyTemplates(targetDir) {
   fs.copyFileSync(path.join(TEMPLATES_DIR, 'viewer.js'), path.join(assetsDir, 'viewer.js'));
 }
 
-/** Satu kartu diagram interaktif (zoom/pan, unduh PNG/SVG, salin kode Mermaid). */
-function diagramCardHtml(diagram, assetBase) {
+/** Satu kartu diagram interaktif (zoom/pan). */
+function diagramCardHtml(diagram) {
   const svgInline = prefixSvgIds(diagram.svg, diagram.baseName);
   return `
 <section class="diagram-card" id="${diagram.anchor}">
@@ -49,23 +49,16 @@ function diagramCardHtml(diagram, assetBase) {
       <button type="button" class="btn" data-zoom="out" title="Perkecil">&minus;</button>
       <button type="button" class="btn" data-zoom="in" title="Perbesar">+</button>
       <button type="button" class="btn" data-zoom="reset" title="Atur ulang">Reset</button>
-      <a class="btn" href="${assetBase}${diagram.baseName}.png" download="${diagram.baseName}.png">Unduh PNG</a>
-      <a class="btn" href="${assetBase}${diagram.baseName}.svg" download="${diagram.baseName}.svg">Unduh SVG</a>
-      <button type="button" class="btn primary" data-copy-source>Salin Kode Mermaid</button>
     </div>
   </div>
   <div class="stage" title="Seret untuk geser, scroll untuk zoom, klik dua kali untuk reset">
     <div class="pan-zoom">${svgInline}</div>
   </div>
-  <details class="diagram-source">
-    <summary>Lihat kode Mermaid sumber</summary>
-    <pre>${escapeHtml(diagram.code)}</pre>
-  </details>
 </section>`;
 }
 
 /** HTML halaman dokumen: teks penjelasan & diagram mengikuti urutan file sumber. */
-function docPageHtml(doc, docs, assetBase) {
+function docPageHtml(doc, docs) {
   const parts = [
     `<h1 class="doc-title">${escapeHtml(doc.title)}</h1>`,
     `<p class="doc-meta">Sumber: <code>src/${escapeHtml(doc.relPath.replace(/\\/g, '/'))}</code> &middot; ${doc.pageDiagrams.length} diagram</p>`,
@@ -82,7 +75,7 @@ function docPageHtml(doc, docs, assetBase) {
       pendingText += segment.markdown + '\n';
     } else {
       flushText();
-      parts.push(diagramCardHtml(doc.pageDiagrams[segment.index], assetBase));
+      parts.push(diagramCardHtml(doc.pageDiagrams[segment.index]));
     }
   }
   flushText();
@@ -160,7 +153,7 @@ async function build() {
     copyTemplates(target);
     writeFile(path.join(target, 'index.html'), homePage(docs));
     for (const doc of docs) {
-      writeFile(path.join(target, doc.pagePath), docPageHtml(doc, docs, 'assets/diagrams/'));
+      writeFile(path.join(target, doc.pagePath), docPageHtml(doc, docs));
     }
   }
 
@@ -178,7 +171,7 @@ async function build() {
         headers: [
           {
             source: '/assets/(.*)',
-            headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
           },
         ],
       },

@@ -122,54 +122,32 @@ a { color: var(--accent); }
   display: inline-block;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent-dark); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: var(--accent-dark); color: #fff; }
 
 .stage {
+  position: relative;
   background: #fff;
   overflow: hidden;
   cursor: grab;
   min-height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
   touch-action: none;
   user-select: none;
 }
 .stage.panning { cursor: grabbing; }
-.stage svg { max-width: 100%; height: auto; }
 
-/* Transform diterapkan JS ke wrapper ini */
-.pan-zoom { transform-origin: center center; will-change: transform; }
-.pan-zoom > svg, .pan-zoom > img { display: block; }
-
-.diagram-source { border-top: 1px solid var(--border); }
-.diagram-source summary { padding: 10px 16px; cursor: pointer; font-weight: 600; color: var(--muted); }
-.diagram-source pre {
-  margin: 0;
-  padding: 14px 16px;
-  background: #0f1e38;
-  color: #dbeafe;
-  overflow-x: auto;
-  font-size: .85rem;
-}
-.toast {
-  position: fixed;
+/* JS mengatur width/height SVG sesuai skala agar zoom tetap vektor (tajam),
+   bukan CSS transform: scale() yang bisa dirasterisasi browser. */
+.pan-zoom {
+  position: absolute;
   left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%) translateY(20px);
-  background: #0f1e38;
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
-  z-index: 50;
-  font-weight: 600;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.pan-zoom > svg, .pan-zoom > img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
 
 .menu-toggle { display: none; }
 
